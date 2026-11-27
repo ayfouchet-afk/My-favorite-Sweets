@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Favorite Sweets — Artisanal Bakery & Confectionery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FFFDF9;
+      --bg-blush: #FDF2F4;
+      --accent-rose: #D96B84;
+      --accent-rose-dark: #B84F67;
+      --text-cocoa: #3D2622;
+      --text-muted: #7A5C57;
+      --gold-tint: #C59B5F;
+      --border-soft: rgba(61, 38, 34, 0.1);
+      --shadow-soft: 0 12px 32px rgba(61, 38, 34, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-cocoa);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* Loading Screen */
+    #ld {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-cream);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #ld.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .ldin {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ldin img {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-rose);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ldin span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-cocoa);
+      letter-spacing: 0.02em;
+    }
+
+    .ldin i {
+      width: 120px;
+      height: 2px;
+      background: var(--bg-blush);
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .ldin i::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: var(--accent-rose);
+      animation: slide 1.1s infinite ease-in-out;
+    }
+
+    @keyframes slide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(240%); }
+    }
+
+    /* Header Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-cocoa);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .mark img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--accent-rose);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-cocoa);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-rose);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 24px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-rose);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-rose-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--text-cocoa);
+      color: var(--text-cocoa);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--text-cocoa);
+      color: #fff;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 24px 88px;
+      background: radial-gradient(circle at top right, var(--bg-blush) 0%, var(--bg-cream) 65%);
+    }
+
+    .hero-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-rose);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.3rem);
+      margin-bottom: 20px;
+      color: var(--text-cocoa);
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: var(--bg-blush);
+      aspect-ratio: 4 / 4.3;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .floating-badge {
+      position: absolute;
+      bottom: -18px;
+      left: -18px;
+      background: #fff;
+      padding: 16px 22px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    .floating-badge strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      color: var(--text-cocoa);
+    }
+
+    .floating-badge span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Base */
+    section {
+      padding: 84px 24px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 52px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Menu Grid */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-cocoa);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--text-cocoa);
+      color: #fff;
+      border-color: var(--text-cocoa);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 28px;
+    }
+
+    .item-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .item-img {
+      height: 220px;
+      background: var(--bg-blush);
+      overflow: hidden;
+    }
+
+    .item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .item-top h3 {
+      font-size: 1.38rem;
+    }
+
+    .price {
+      font-weight: 600;
+      color: var(--accent-rose);
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .item-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-blush);
+      color: var(--accent-rose-dark);
+    }
+
+    /* Story / About */
+    .story-section {
+      background: var(--bg-blush);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .story-grid img {
+      width: 100%;
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      aspect-ratio: 4 / 3.2;
+      object-fit: cover;
+    }
+
+    .story-content h2 {
+      font-size: clamp(2.1rem, 3.6vw, 2.8rem);
+      margin-bottom: 18px;
+    }
+
+    .story-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .pillar {
+      background: rgba(255, 255, 255, 0.75);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .pillar span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Custom Order Form */
+    .order-box {
+      background: #fff;
+      border-radius: 28px;
+      padding: 44px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-cocoa);
+    }
+
+    input, select, textarea {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-cocoa);
+      background: var(--bg-cream);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-rose);
+      background: #fff;
+    }
+
+    #form-status {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent-rose-dark);
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text-cocoa);
+      color: #FDF2F4;
+      padding: 56px 24px 32px;
+    }
+
+    .footer-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    footer p, footer li {
+      font-size: 0.9rem;
+      color: rgba(253, 242, 244, 0.78);
+      list-style: none;
+      margin-bottom: 6px;
+    }
+
+    footer h4 {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .copyright {
+      max-width: 1180px;
+      margin: 24px auto 0;
+      font-size: 0.82rem;
+      color: rgba(253, 242, 244, 0.6);
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .story-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .floating-badge {
+        left: 14px;
+        bottom: 14px;
+      }
+      nav {
+        display: none;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .order-box {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- Loading Screen -->
+  <div id="ld" role="status" aria-label="Loading">
+    <div class="ldin">
+      <!-- Replace src with your uploaded logo URL or Base64 string -->
+      <img src="path/to/your-logo.png" alt="My Favorite Sweets Logo">
+      <span>My Favorite Sweets</span>
+      <i></i>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <a class="mark" href="#top">
+        <!-- Replace src with your uploaded logo URL or Base64 string -->
+        <img src="path/to/your-logo.png" alt="My Favorite Sweets Logo" width="42" height="42">
+        My Favorite Sweets
+      </a>
+      <nav aria-label="Main Navigation">
+        <a href="#menu">Signature Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#custom">Custom Orders</a>
+        <a href="#visit">Visit Us</a>
+      </nav>
+      <a class="btn btn-primary" href="#custom">Order Now</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Small-Batch Artisanal Bakery</span>
+        <h1>Handcrafted sweets made to linger in memory.</h1>
+        <p>From velvet-frosted celebration cakes to warm, flaky morning pastries, every batch at My Favorite Sweets is baked from scratch using real cultured butter, single-origin chocolate, and seasonal fruit.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+          <a href="#custom" class="btn btn-outline">Request a Custom Cake</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Artisanal berry and chocolate layer cake">
+        </div>
+        <div class="floating-badge">
+          <strong>Baked Fresh Daily</strong>
+          <span>100% Real Butter &amp; Madagascar Vanilla</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Menu -->
+  <section id="menu">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Fresh From the Oven</span>
+        <h2>Signature Sweets</h2>
+        <p>Browse our daily counter favorites, available for pickup or local delivery.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist">
+        <button class="filter-btn active" data-filter="all">All Treats</button>
+        <button class="filter-btn" data-filter="cakes">Cakes &amp; Tarts</button>
+        <button class="filter-btn" data-filter="pastries">Pastries</button>
+        <button class="filter-btn" data-filter="confections">Cookies &amp; Confections</button>
+      </div>
+
+      <div class="menu-grid" id="menu-grid">
+        <article class="item-card" data-category="cakes">
+          <div class="item-img">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80" alt="Strawberry Rosewater Shortcake">
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>Strawberry Rose Shortcake</h3>
+              <span class="price">$42.00</span>
+            </div>
+            <p>Vanilla bean chiffon layered with mascarpone chantilly, macerated strawberries, and a hint of rosewater.</p>
+            <span class="tag">House Favorite</span>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="pastries">
+          <div class="item-img">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80" alt="Pistachio Raspberry Croissant">
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>Pistachio Berry Croissant</h3>
+              <span class="price">$6.50</span>
+            </div>
+            <p>72-hour laminated French butter pastry filled with roasted Sicilian pistachio frangipane and tart raspberry jam.</p>
+            <span class="tag">Morning Bake</span>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="confections">
+          <div class="item-img">
+            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80" alt="Brown Butter Sea Salt Cookies">
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>Brown Butter Pecan Cookies</h3>
+              <span class="price">$18.00 / 6</span>
+            </div>
+            <p>Crisp edges, chewy centers, dark 70% chocolate chunks, toasted pecans, and flaky Maldon sea salt.</p>
+            <span class="tag">Bestseller</span>
+          </div>
+        </article>
+
+        <article class="item-card" data-category="cakes">
+          <div class="item-img">
+            <img src="https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=700&q=80" alt="Lemon Meringue Tart">
+          </div>
+          <div class="item-body">
+            <div class="item-top">
+              <h3>Torched Meyer Lemon Tart</h3>
+              <span class="price">$34.00</span>
+            </div>
+            <p>Almond pâte sucrée shell filled with bright Meyer lemon curd and crowned with toasted Swiss meringue.</p>
+            <span class="tag">Seasonal</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section id="story" class="story-section">
+    <div class="container story-grid">
+      <div>
+        <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=900&q=80" alt="Baker dusting pastries with powdered sugar">
+      </div>
+      <div class="story-content">
+        <span class="eyebrow">Our Philosophy</span>
+        <h2>Crafted with patience, served with warmth.</h2>
+        <p>My Favorite Sweets began with a simple belief: dessert should taste as honest and memorable as the moments you celebrate with it. We skip artificial mixes and preservatives in favor of slow fermentation, hand-whipped creams, and heirloom recipes.</p>
+        <p>Whether you are picking up a single morning pastry with your espresso or designing a tiered centerpiece for a milestone gathering, every detail is finished by hand.</p>
+        <div class="pillars">
+          <div class="pillar">
+            <strong>Scratch Kitchen</strong>
+            <span>Every curd, caramel, and sponge made in-house daily.</span>
+          </div>
+          <div class="pillar">
+            <strong>Seasonal Sourcing</strong>
+            <span>Partnering with local orchards and dairy farms.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Orders -->
+  <section id="custom">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Celebrations &amp; Events</span>
+        <h2>Custom Cake &amp; Catering Inquiry</h2>
+        <p>Planning a birthday, wedding, or corporate dessert table? Tell us what you have in mind and we will follow up within 24 hours.</p>
+      </div>
+
+      <div class="order-box">
+        <form id="custom-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Clara Bennett" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="clara@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="date">Event Date</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="type">Order Type</label>
+              <select id="type" name="type">
+                <option value="Custom Celebration Cake">Custom Celebration Cake</option>
+                <option value="Pastry & Cookie Platter">Pastry &amp; Cookie Platter</option>
+                <option value="Wedding / Event Dessert Table">Wedding / Event Dessert Table</option>
+                <option value="Gift Box Assortment">Gift Box Assortment</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="notes">Flavor Ideas, Guest Count &amp; Details</label>
+              <textarea id="notes" name="notes" rows="4" placeholder="Tell us about your preferred flavors, colors, dietary needs, or serving size..."></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Send Custom Order Request</button>
+            </div>
+          </div>
+          <p id="form-status" role="alert"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="visit">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">My Favorite Sweets</div>
+        <p>Artisanal cakes, French-inspired pastries, and small-batch confections baked fresh every morning.</p>
+      </div>
+      <div>
+        <h4>Bakery Hours</h4>
+        <ul>
+          <li>Tue – Fri: 7:30 AM – 6:00 PM</li>
+          <li>Sat – Sun: 8:00 AM – 5:00 PM</li>
+          <li>Monday: Closed</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit &amp; Contact</h4>
+        <ul>
+          <li>248 Magnolia Lane, Suite B</li>
+          <li>hello@myfavoritesweets.com</li>
+          <li>(555) 234-8910</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; <span id="yr"></span> My Favorite Sweets. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Dismiss loading screen smoothly
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('ld');
+      setTimeout(() => loader.classList.add('hide'), 350);
+    });
+
+    // Dynamic copyright year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Menu category filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.item-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const category = btn.dataset.filter;
+
+        cards.forEach(card => {
+          if (category === 'all' || card.dataset.category === category) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Custom order form submission feedback
+    const form = document.getElementById('custom-form');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      status.textContent = `Thank you, ${name}! Your custom inquiry has been received. Our pastry team will reach out shortly.`;
+      status.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
